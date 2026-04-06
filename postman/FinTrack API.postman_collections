@@ -1,0 +1,410 @@
+{
+  "info": {
+    "_postman_id": "333e7883-d750-4aed-9e55-19271984b1b2",
+    "name": "FinTrack API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33716360"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Admin User\",\r\n  \"email\": \"admin1@test.com\",\r\n  \"password\": \"123456\",\r\n  \"role\": \"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin1@test.com\",\r\n  \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Records",
+      "item": [
+        {
+          "name": "Create Record",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\": 7000,\r\n  \"type\": \"income\",\r\n  \"category\": \"job\",\r\n  \"note\": \"client payment\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/records",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Records (with filters)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/records?page=1&limit=5&type=income&search=client",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "records"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "type",
+                  "value": "income"
+                },
+                {
+                  "key": "search",
+                  "value": "client"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Record",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\": 7000,\r\n  \"category\": \"updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/records/69d3d774faa80bbadfa5583a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "records",
+                "69d3d774faa80bbadfa5583a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/records/69d3d774faa80bbadfa5583a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "records",
+                "69d3d774faa80bbadfa5583a"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"analyst\",\r\n  \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/69d2cede9cd673e3f80871ee",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "69d2cede9cd673e3f80871ee"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Total Summary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Category Summary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summary/category",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "summary",
+                "category"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Monthly Trends",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDNkNzQyZmFhODBiYmFkZmE1NTgzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQ5MDkwMywiZXhwIjoxNzc1NTc3MzAzfQ.r8iNeQ7-ev4Zm7Kji4TXoiLxv3bRfPB2f_aVgv9b-pE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summary/monthly",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "summary",
+                "monthly"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
